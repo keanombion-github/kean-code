@@ -1,0 +1,88 @@
+{
+  "name": "kean-code",
+  "displayName": "Kean Code",
+  "description": "An open-source AI coding assistant built as a Visual Studio Code extension.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Machine Learning"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "keanCode-sidebar",
+          "title": "Kean Code",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "keanCode-sidebar": [
+        {
+          "type": "webview",
+          "id": "keanCode.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Kean Code",
+      "properties": {
+        "keanCode.provider": {
+          "type": "string",
+          "default": "gemini",
+          "enum": [
+            "ollama",
+            "gemini",
+            "github"
+          ],
+          "description": "Select the AI Provider to use."
+        },
+        "keanCode.githubToken": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub Personal Access Token for GitHub Models (https://github.com/settings/tokens)."
+        },
+        "keanCode.ollamaModel": {
+          "type": "string",
+          "default": "qwen2.5-coder:7b",
+          "description": "The Ollama model to use (e.g. qwen2.5-coder:7b, deepseek-coder:6.7b, llama3.2)."
+        },
+        "keanCode.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key for Google Gemini (only needed if provider is set to gemini)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "vscode-test"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "18.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.2",
+    "@typescript-eslint/parser": "^7.0.2",
+    "@vscode/test-cli": "^0.0.4",
+    "@vscode/test-electron": "^2.3.9",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  }
+}
